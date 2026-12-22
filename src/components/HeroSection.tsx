@@ -158,9 +158,9 @@ export function HeroSection({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[16vh] z-20 flex justify-center select-none"
+        className="pointer-events-none absolute inset-x-0 bottom-[20vh] z-20 flex justify-center px-4 select-none sm:bottom-[17vh]"
       >
-        <span className="font-display text-metallic text-[13vw] leading-none font-extrabold tracking-[-0.04em] opacity-95">
+        <span className="font-display text-metallic text-[9.2vw] leading-none font-extrabold tracking-[-0.04em] opacity-95 sm:text-[10.2vw]">
           PORTFOLIO
         </span>
       </div>
