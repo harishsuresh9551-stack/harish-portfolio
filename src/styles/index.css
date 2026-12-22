@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050505;
+  --color-deep: #000000;
+  --color-graphite: #161618;
+  --color-graphite-border: #252525;
+  --color-titanium: #a8adb5;
+  --color-silver: #e5e7eb;
+  --color-pure: #ffffff;
+
+  --font-display: "Syne", "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #ffffff;
+    color: #050505;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e5e7eb;
+    outline-offset: 3px;
+  }
+}
+
+/* Brushed chrome & titanium typographic surfaces */
+.text-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 44%, #767f8e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-metallic-subtle {
+  background: linear-gradient(180deg, #f9fafb 0%, #a8adb5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fine studio film grain overlay (pointer-events-none, ultra light) */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.28;
+}
+
+/* Hairline studio border */
+.hairline-card {
+  background: linear-gradient(180deg, rgba(22, 22, 26, 0.85) 0%, rgba(10, 10, 12, 0.92) 100%);
+  border: 1px solid rgba(229, 231, 235, 0.11);
+}
+
+/* Infinite marquee track for skills & tech stack */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll 48s linear infinite reverse;
+}
+
+.marquee-container:hover .animate-marquee-slow,
+.marquee-container:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-slow,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
+
+/* Custom desktop cursor visibility */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+/* Recruiter printable clean styling */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-light {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #d1d5db !important;
+  }
+}
