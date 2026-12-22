@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harishsuresh9551-stack.github.io/harish-portfolio/sitemap.xml
