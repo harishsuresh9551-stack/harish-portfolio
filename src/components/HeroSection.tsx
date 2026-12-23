@@ -41,9 +41,9 @@ interface HeroSectionProps {
 }
 
 const STAGE_LABELS: Record<number, string> = {
-  1: 'ATMOSPHERE',
+  1: 'AWAKENING',
   2: 'IDENTITY',
-  3: '2.5D PORTRAIT',
+  3: '2.5D MOSAIC',
   4: 'PORTFOLIO',
   5: 'READY',
 };
@@ -138,29 +138,28 @@ export function HeroSection({
   }, [webglSupported, reducedMotion, recruiterMode, introSettled, onIntroSettled]);
 
   const StaticHeroFallback = (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#050505]">
+    <div className="relative flex h-full w-full items-end justify-center overflow-hidden bg-[#040406]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            'radial-gradient(circle at 50% 42%, rgba(229,231,235,0.14) 0%, rgba(18,20,24,0.45) 36%, #050505 72%)',
+          background: 'radial-gradient(circle, rgba(38,38,44,0.8) 0%, #040406 78%)',
         }}
       />
       <img
         src={assetUrl('assets/portraits/harish-portrait.webp')}
         alt="Portrait of Harish Sai Krishnan S in a black suit, white shirt, and tie"
-        className="relative z-10 h-[72vh] max-h-[680px] w-auto object-contain object-top"
+        className="relative z-10 h-[58vh] w-auto object-contain object-bottom md:h-[84vh]"
         style={{
-          maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[20vh] z-20 flex justify-center px-4 select-none sm:bottom-[17vh]"
+        className="pointer-events-none absolute inset-x-0 top-[21%] z-20 flex justify-center px-4 select-none md:top-auto md:bottom-[15vh]"
       >
-        <span className="font-display text-metallic text-[9.2vw] leading-none font-extrabold tracking-[-0.04em] opacity-95 sm:text-[10.2vw]">
+        <span className="font-display text-metallic text-[9.2vw] leading-none font-black tracking-[-0.04em] opacity-95 md:text-[10.5vw]">
           PORTFOLIO
         </span>
       </div>
@@ -179,9 +178,9 @@ export function HeroSection({
       id="home"
       ref={sectionRef}
       aria-label="Hero introduction"
-      className="relative flex h-[100svh] min-h-[600px] w-full flex-col justify-end overflow-hidden bg-[#050505]"
+      className="relative flex h-[100svh] min-h-[600px] w-full flex-col justify-between overflow-hidden bg-[#040406]"
     >
-      {/* 2.5D Portrait & 3D Metallic Typography Stage */}
+      {/* Interactive 2.5D Depth Portrait + 11,500-Tile Mosaic + 3D Chrome Stage */}
       <div className="absolute inset-0 z-0">
         {webglSupported && !recruiterMode ? (
           <WebGLErrorBoundary fallback={StaticHeroFallback}>
@@ -205,10 +204,10 @@ export function HeroSection({
         )}
       </div>
 
-      {/* Clean bottom vignette */}
+      {/* Subtle bottom dark studio gradient */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#050505] via-[#050505]/45 via-25% to-transparent"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#040406] via-[#040406]/35 via-18% to-transparent"
       />
 
       {!assetsReady && webglSupported && !reducedMotion && !recruiterMode && (
@@ -240,30 +239,36 @@ export function HeroSection({
         </div>
       )}
 
-      {/* Minimal Reference-Aligned Hero Footer Strip */}
+      {/* Top spacer on mobile so HUD aligns below PORTFOLIO (top ~28-36%), bottom on desktop */}
       <div
-        className={`relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-end justify-between gap-5 px-6 pb-8 transition-all duration-700 sm:px-12 sm:pb-10 ${
-          showHud ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 translate-y-3'
+        aria-hidden="true"
+        className="pointer-events-none h-[30%] md:h-0"
+      />
+
+      {/* Reference-Matched Minimal Hero HUD Strip */}
+      <div
+        className={`pointer-events-none relative z-20 mx-auto mb-auto flex w-full max-w-[1440px] flex-col items-center gap-3 px-6 text-center transition-all duration-700 md:mt-auto md:mb-0 md:flex-row md:items-end md:justify-between md:px-12 md:pb-8 md:text-left ${
+          showHud ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 translate-y-3'
         }`}
       >
         <div>
           <p className="font-mono text-[10px] tracking-[0.28em] text-[#a8adb5] uppercase sm:text-[11px]">
             {PROFILE.fullName}
           </p>
-          <h1 className="mt-1.5 font-display text-lg font-bold tracking-tight text-white sm:text-2xl">
+          <h1 className="mt-1 font-display text-base font-bold tracking-tight text-white sm:text-2xl">
             ENGINEER. DEVELOPER.{' '}
             <span className="font-serif font-normal italic text-[#e5e7eb]">Innovator.</span>
           </h1>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="pointer-events-auto flex items-center gap-2.5">
           {!reducedMotion && webglSupported && !recruiterMode && (
             <button
               type="button"
               onClick={handleReplay}
               aria-label="Replay intro animation"
               title="Replay intro animation"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0a0a0c]/75 text-[#a8adb5] backdrop-blur-md transition hover:border-white hover:text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0a0a0c]/65 text-[#a8adb5] backdrop-blur-md transition hover:border-white hover:text-white"
             >
               {activePlay ? <RotateCcw className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             </button>
@@ -272,14 +277,14 @@ export function HeroSection({
           <a
             href="#work"
             aria-label="Explore selected work"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0a0a0c]/75 text-white transition hover:border-white hover:bg-white hover:text-black"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#0a0a0c]/65 text-white backdrop-blur-md transition hover:border-white hover:bg-white hover:text-black"
           >
             <ArrowDownLeft className="h-4 w-4" />
           </a>
 
           <a
             href="#contact"
-            className="inline-flex items-center rounded-full border border-white/25 bg-[#0a0a0c]/75 px-5 py-2 font-serif text-sm italic text-white backdrop-blur-md transition hover:border-white hover:bg-white hover:text-black"
+            className="inline-flex items-center rounded-full border border-white/25 bg-[#0a0a0c]/65 px-5 py-2 font-serif text-sm italic text-white backdrop-blur-md transition hover:border-white hover:bg-white hover:text-black"
           >
             Contact
           </a>

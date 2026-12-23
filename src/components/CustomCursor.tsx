@@ -75,13 +75,11 @@ export function CustomCursor({ disabled }: CustomCursorProps) {
       <div
         ref={ringRef}
         className={`fixed -top-4 -left-4 flex items-center justify-center rounded-full border transition-[width,height,opacity,background-color,border-color] duration-200 ${
-          !active ? 'opacity-0' : 'opacity-100'
+          !active || (isHovering && !hasText) ? 'opacity-0' : 'opacity-100'
         } ${
           hasText
             ? '-top-6 -left-6 h-14 w-14 border-white bg-white text-black'
-            : isHovering
-              ? '-top-5 -left-5 h-10 w-10 border-white/80 bg-white/10'
-              : 'h-8 w-8 border-white/35 bg-transparent'
+            : 'h-8 w-8 border-white/35 bg-transparent'
         }`}
       >
         {hasText && (
