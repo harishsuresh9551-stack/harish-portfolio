@@ -69,7 +69,7 @@ export function AboutSection({ onSelectProject }: AboutSectionProps) {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative bg-[#050505] pt-24 pb-16 sm:pt-32 sm:pb-24"
+      className="relative overflow-x-clip bg-[#050505] pt-24 pb-16 sm:pt-32 sm:pb-24"
     >
       <div className="mx-auto max-w-[1440px] px-6 sm:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
@@ -106,7 +106,10 @@ export function AboutSection({ onSelectProject }: AboutSectionProps) {
                 })}
               </p>
 
-              <div className="mt-8 flex flex-col justify-between gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-end">
+              <div
+                id="experience"
+                className="mt-8 flex flex-col justify-between gap-5 border-t border-white/10 pt-6 scroll-mt-24 sm:flex-row sm:items-end"
+              >
                 <div>
                   <p className="font-mono text-[10px] tracking-[0.22em] text-[#a8adb5] uppercase">
                     CURRENT EXPERIENCE · {exp.period}

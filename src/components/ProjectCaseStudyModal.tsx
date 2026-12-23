@@ -48,7 +48,10 @@ export function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModa
                 {project.status}
               </span>
             </div>
-            <h2 id="case-study-title" className="mt-2 font-display text-3xl font-extrabold text-white">
+            <h2
+              id="case-study-title"
+              className="mt-2 font-display text-[clamp(1.25rem,5.2vw,1.875rem)] font-extrabold text-white sm:text-3xl"
+            >
               {project.title}{' '}
               {project.titleSerifWord && (
                 <span className="font-serif font-normal italic text-[#e5e7eb]">

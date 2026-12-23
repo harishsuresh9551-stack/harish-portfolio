@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Phone, Printer } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download, FileText, Mail, Phone, Printer } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { EXPERIENCE, PROFILE } from '../data/profile';
 import { FLAGSHIP_PROJECTS } from '../data/projects';
@@ -110,10 +110,26 @@ export function RecruiterView({ onExitRecruiterMode }: RecruiterViewProps) {
               <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer" className="underline">
                 LinkedIn ↗
               </a>
-              {!PROFILE.hasVerifiedResume && (
-                <span className="text-[#a8adb5]">
-                  Résumé download withheld (no verified PDF file attached)
-                </span>
+              {PROFILE.hasVerifiedResume && (
+                <>
+                  <a
+                    href={assetUrl(PROFILE.resumeFile)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-white underline"
+                  >
+                    <FileText className="h-3 w-3" />
+                    <span>Open Résumé (PDF) ↗</span>
+                  </a>
+                  <a
+                    href={assetUrl(PROFILE.resumeFile)}
+                    download={PROFILE.resumeFile}
+                    className="inline-flex items-center gap-1 text-[#e5e7eb] underline hover:text-white"
+                  >
+                    <Download className="h-3 w-3" />
+                    <span>Download PDF</span>
+                  </a>
+                </>
               )}
             </div>
           </div>

@@ -19,6 +19,7 @@ export interface ProfileIdentity {
   githubUrl: string;
   linkedinUrl: string;
   hasVerifiedResume: boolean;
+  resumeFile: string;
   verifiedEmail: string;
   verifiedPhone: string;
 }
@@ -44,7 +45,8 @@ export const PROFILE: ProfileIdentity = {
   githubUsername: 'harishsuresh9551-stack',
   githubUrl: 'https://github.com/harishsuresh9551-stack',
   linkedinUrl: 'https://www.linkedin.com/in/harish-sai-krishnan-s-a88203382/',
-  hasVerifiedResume: false,
+  hasVerifiedResume: true,
+  resumeFile: 'Harish_Sai_Krishnan_S_Resume_Updated.pdf',
   verifiedEmail: 'harish.suresh9551@gmail.com',
   verifiedPhone: '+91 9500696913',
 };

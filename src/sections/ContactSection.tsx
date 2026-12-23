@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons';
 import { PROFILE } from '../data/profile';
+import { assetUrl } from '../utils/assets';
 
 export function ContactSection() {
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
@@ -193,9 +194,22 @@ export function ContactSection() {
             <a href="#about" className="hover:text-white">
               About
             </a>
+            <a href="#experience" className="hover:text-white">
+              Experience
+            </a>
             <a href="#work" className="hover:text-white">
               Work
             </a>
+            {PROFILE.hasVerifiedResume && (
+              <a
+                href={assetUrl(PROFILE.resumeFile)}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white"
+              >
+                Resume ↗
+              </a>
+            )}
             <a href="#contact" className="hover:text-white">
               Contact
             </a>

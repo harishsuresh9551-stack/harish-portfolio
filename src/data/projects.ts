@@ -113,12 +113,8 @@ export const PROJECTS: ProjectItem[] = [
       'Architecture targets: <256 KB RAM & <10% idle CPU',
       'Circular pre-buffer eliminates continuous cloud audio upload',
     ],
-    image: 'assets/projects/apex-nova-prototype.webp',
-    gallery: [
-      { src: 'assets/projects/apex-nova-prototype.webp', caption: 'ESP32-S3 + INMP441 MEMS mic + OLED prototype (SIH26172)' },
-    ],
     visibilityNote: 'Smart India Hackathon 2026 hardware submission (Team SEC26SIH0069). Targets labeled as design goals.',
-    verificationBasis: 'Verified via SIH26172 presentation & real hardware breadboard photograph.',
+    verificationBasis: 'Verified via SIH26172 presentation & interactive audio pipeline demonstration.',
     interactiveDemo: 'apex-nova',
   },
   {
@@ -150,11 +146,14 @@ export const PROJECTS: ProjectItem[] = [
       'Includes interactive browser TurtleBot simulation',
     ],
     publicRepoUrl: 'https://github.com/harishsuresh9551-stack/LIGHTNING-MCQUEEN',
-    image: 'assets/projects/aerograsp-iso.webp',
+    image: 'assets/projects/turtlebot-gazebo-rviz.webp',
     gallery: [
-      { src: 'assets/projects/aerograsp-iso.webp', caption: 'AEROGRASP X1 SOLIDWORKS robotic manipulator CAD concept' },
+      {
+        src: 'assets/projects/turtlebot-gazebo-rviz.webp',
+        caption: 'Illustrative TurtleBot3 Gazebo simulation & RViz occupancy-grid + LiDAR navigation visualization (ROBOTIS e-Manual, MIT)',
+      },
     ],
-    visibilityNote: 'Public GitHub repository. Browser simulator is an illustrative interactive simulation.',
+    visibilityNote: 'Public GitHub repository. Visual is an illustrative MIT-licensed ROBOTIS TurtleBot3 Gazebo/RViz reference; browser simulator is interactive.',
     verificationBasis: 'Verified via github.com/harishsuresh9551-stack/LIGHTNING-MCQUEEN and LinkedIn HACKTRONICS confirmation.',
     interactiveDemo: 'robotics',
   },

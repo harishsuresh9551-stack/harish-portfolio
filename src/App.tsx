@@ -88,7 +88,7 @@ export function App() {
 
   useEffect(() => {
     if (recruiterMode) return;
-    const ids = ['home', 'about', 'work', 'capabilities', 'contact'];
+    const ids = ['home', 'about', 'experience', 'work', 'capabilities', 'contact'];
 
     const onScroll = () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -97,9 +97,12 @@ export function App() {
       const mid = window.scrollY + window.innerHeight * 0.35;
       for (let i = ids.length - 1; i >= 0; i--) {
         const el = document.getElementById(ids[i]);
-        if (el && el.offsetTop <= mid) {
-          setActiveSection(ids[i] === 'capabilities' ? 'work' : ids[i]);
-          break;
+        if (el) {
+          const docTop = el.getBoundingClientRect().top + window.scrollY;
+          if (docTop <= mid) {
+            setActiveSection(ids[i] === 'capabilities' ? 'work' : ids[i]);
+            break;
+          }
         }
       }
     };
@@ -146,7 +149,7 @@ export function App() {
       {recruiterMode ? (
         <RecruiterView onExitRecruiterMode={() => setRecruiterMode(false)} />
       ) : (
-        <main id="main-content" className="relative">
+        <main id="main-content" className="relative overflow-x-clip">
           <div aria-hidden="true" className="film-grain pointer-events-none fixed inset-0 z-30" />
 
           <HeroSection

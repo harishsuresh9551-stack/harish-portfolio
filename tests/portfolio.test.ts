@@ -10,12 +10,13 @@ import { FLAGSHIP_PROJECTS, PROJECTS } from '../src/data/projects';
 import { SKILL_DOMAINS } from '../src/data/skills';
 
 describe('Portfolio data & verification integrity', () => {
-  it('enforces exact verified personal profile, verified contact info, and disables unverified resume download', () => {
+  it('enforces exact verified personal profile, verified contact info, and verified updated resume PDF', () => {
     expect(PROFILE.fullName).toBe('HARISH SAI KRISHNAN S');
     expect(PROFILE.institution).toBe('Sri Sairam Engineering College');
     expect(PROFILE.department).toBe('Electronics and Instrumentation Engineering');
     expect(PROFILE.company).toBe('iSwiftPro Electronics');
-    expect(PROFILE.hasVerifiedResume).toBe(false);
+    expect(PROFILE.hasVerifiedResume).toBe(true);
+    expect(PROFILE.resumeFile).toBe('Harish_Sai_Krishnan_S_Resume_Updated.pdf');
     expect(PROFILE.verifiedEmail).toBe('harish.suresh9551@gmail.com');
     expect(PROFILE.verifiedPhone).toBe('+91 9500696913');
   });
@@ -100,13 +101,18 @@ describe('Developer CLI terminal sandbox', () => {
 });
 
 describe('Verified portrait & project assets', () => {
-  it('preserves untouched original portrait alongside segmented WebP/PNG, 2.5D depth map, and project imagery', () => {
+  it('preserves untouched original portrait alongside segmented WebP/PNG, 2.5D depth map, resume PDF, and project imagery', () => {
     const root = process.cwd();
+    const apex = PROJECTS.find((p) => p.id === 'apex-nova');
+    const robotics = PROJECTS.find((p) => p.id === 'autonomous-robotics');
+    expect(apex?.image).toBeUndefined();
+    expect(robotics?.image).toBe('assets/projects/turtlebot-gazebo-rviz.webp');
     expect(fs.existsSync(path.join(root, 'harish-original.png'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'public/assets/portraits/harish-portrait.webp'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'public/assets/portraits/harish-depth.png'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'public/assets/portraits/harish-og-preview.jpg'))).toBe(true);
-    expect(fs.existsSync(path.join(root, 'public/assets/projects/apex-nova-prototype.webp'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'public/Harish_Sai_Krishnan_S_Resume_Updated.pdf'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'public/assets/projects/turtlebot-gazebo-rviz.webp'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'public/assets/projects/nexora-headset.webp'))).toBe(true);
     expect(fs.existsSync(path.join(root, 'public/assets/projects/aerograsp-iso.webp'))).toBe(true);
     expect(EXPERIENCE[0].architectureStages.length).toBe(6);

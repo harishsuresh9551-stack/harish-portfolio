@@ -15,7 +15,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="relative border-t border-white/10 bg-[#050505] py-20 sm:py-28"
+      className="relative overflow-x-clip border-t border-white/10 bg-[#050505] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-6 sm:px-12">
         {/* Editorial Section Header */}
@@ -43,6 +43,98 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         <div className="space-y-24 lg:space-y-36">
           {FLAGSHIP_PROJECTS.map((project, idx) => {
             const mediaLeft = idx % 2 === 0;
+            const hasVisual = Boolean(
+              project.image || project.id === 'vision-suite' || project.id === 'open-jarvis',
+            );
+
+            if (!hasVisual) {
+              return (
+                <article
+                  key={project.id}
+                  className="grid grid-cols-1 items-start gap-8 rounded-2xl border border-white/12 bg-[#09090c] p-7 sm:p-10 lg:grid-cols-12 lg:gap-12"
+                >
+                  <div className="lg:col-span-6">
+                    <div className="flex items-center gap-3 font-mono text-xs text-[#a8adb5]">
+                      <span>{project.index}</span>
+                      <span>·</span>
+                      <span>{project.category.toUpperCase()}</span>
+                    </div>
+
+                    <h3 className="mt-3 font-display text-[clamp(1.35rem,5.6vw,3rem)] leading-[0.98] font-extrabold tracking-tight text-white sm:text-5xl">
+                      {project.title}{' '}
+                      {project.titleSerifWord && (
+                        <span className="font-serif font-normal italic text-[#e5e7eb]">
+                          {project.titleSerifWord}
+                        </span>
+                      )}
+                    </h3>
+
+                    <p className="mt-2 font-mono text-xs text-[#a8adb5]">{project.subtitle}</p>
+                    <p className="mt-5 text-base leading-relaxed text-[#e5e7eb] sm:text-lg">
+                      {project.shortSentence}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col justify-between lg:col-span-6">
+                    <ul className="space-y-2 text-xs text-[#a8adb5]">
+                      {project.highlights.slice(0, 3).map((h) => (
+                        <li key={h} className="flex items-center gap-2.5">
+                          <span className="h-1 w-1 shrink-0 rounded-full bg-white/70" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.technologies.slice(0, 5).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-white/12 px-3 py-1 font-mono text-[10px] text-[#a8adb5]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(project)}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#ebe6dc] px-5 py-2.5 text-xs font-semibold text-black transition hover:bg-white"
+                      >
+                        <span>Explore Case Study</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </button>
+
+                      {project.publicRepoUrl && (
+                        <a
+                          href={project.publicRepoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-xs font-medium text-white transition hover:border-white"
+                        >
+                          <GitHubIcon className="h-3.5 w-3.5" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-xs font-medium text-white transition hover:border-white"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>Live</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            }
+
             return (
               <article
                 key={project.id}
@@ -57,14 +149,26 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     className="group relative block w-full overflow-hidden rounded-lg bg-[#0d0d10] text-left transition-transform duration-500 hover:-translate-y-1"
                   >
                     {project.image ? (
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0b0e]">
-                        <img
-                          src={assetUrl(project.image)}
-                          alt={`${project.title}${project.titleSerifWord ? ` ${project.titleSerifWord}` : ''} visual preview`}
-                          loading="lazy"
-                          className="h-full w-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                        />
-                      </div>
+                      <>
+                        <div
+                          className={`relative ${
+                            project.id === 'autonomous-robotics' ? 'aspect-[21/9]' : 'aspect-[16/10]'
+                          } w-full overflow-hidden bg-[#0b0b0e]`}
+                        >
+                          <img
+                            src={assetUrl(project.image)}
+                            alt={`${project.title}${project.titleSerifWord ? ` ${project.titleSerifWord}` : ''} visual preview`}
+                            loading="eager"
+                            decoding="async"
+                            className="h-full w-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                          />
+                        </div>
+                        {project.id === 'autonomous-robotics' && (
+                          <div className="border-t border-white/10 bg-[#0b0b0e] px-3.5 py-2 text-left font-mono text-[10px] text-[#a8adb5]">
+                            Illustrative TurtleBot3 Gazebo &amp; RViz reference (MIT)
+                          </div>
+                        )}
+                      </>
                     ) : project.id === 'vision-suite' ? (
                       /* Custom dark-studio Computer Vision & AR Wireframe preview for SENTIENCE & AIRSCRIBE */
                       <div className="relative flex min-h-[240px] w-full flex-col justify-between overflow-hidden bg-[#09090c] p-5 sm:aspect-[16/10] sm:p-8">
@@ -128,7 +232,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 <div className={`${mediaLeft ? 'lg:order-2' : 'lg:order-1'} lg:col-span-6`}>
                   <span className="font-mono text-xs text-[#a8adb5]">{project.index}</span>
 
-                  <h3 className="mt-3 font-display text-3xl leading-[0.98] font-extrabold tracking-tight text-white sm:text-5xl">
+                  <h3 className="mt-3 font-display text-[clamp(1.35rem,5.6vw,3rem)] leading-[0.98] font-extrabold tracking-tight text-white sm:text-5xl">
                     {project.title}{' '}
                     {project.titleSerifWord && (
                       <span className="font-serif font-normal italic text-[#e5e7eb]">

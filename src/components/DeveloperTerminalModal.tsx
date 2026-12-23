@@ -64,7 +64,7 @@ export function runSafeTerminalCommand(raw: string): {
           `Role: ${EXPERIENCE[0].role}`,
           `Flagship Platform: ${EXPERIENCE[0].projectTitle} (${EXPERIENCE[0].liveUrl})`,
         ],
-        action: { navigate: '#about' },
+        action: { navigate: '#experience' },
       };
     case 'projects':
       return {
